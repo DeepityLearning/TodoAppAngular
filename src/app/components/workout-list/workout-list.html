@@ -1,0 +1,39 @@
+<p>workout-list works, YEEEEHAAA!</p>
+<div class="container">
+  <h2>La mia Scheda di Allenamento</h2>
+  
+  <button class="btn-primary" routerLink="/workouts/new">Aggiungi Esercizio </button>
+
+  <div class="workout-list">
+    @for (workout of workouts; track workout.id) {
+      
+      <div class="workout-card" [class.is-done]="workout.done">
+        
+        <div class="card-header">
+          <h3>{{ workout.name }}</h3>
+          <span class="date">{{ workout.date }}</span>
+        </div>
+
+        <div class="card-body">
+          <p><strong>Set x Reps:</strong> {{ workout.sets }} x {{ workout.reps }}</p>
+          <p><strong>Recupero:</strong> {{ workout.recoveryTime }} sec</p>
+          
+          @if (workout.comment) {
+            <p><strong>Note:</strong> {{ workout.comment }}</p>
+          }
+        </div>
+        
+        <div class="card-actions">
+          <button (click)="toggleDone(workout)">
+            {{ workout.done ? 'Ripristina ↺' : 'Completa ✓' }}
+          </button>
+          <button class="btn-danger" (click)="deleteWorkout(workout.id)">Elimina 🗑️</button>
+        </div>
+
+      </div>
+
+    } @empty {
+      <p class="empty-message">Nessun esercizio in programma. Aggiungine uno!</p>
+    }
+  </div>
+</div>
